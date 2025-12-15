@@ -1,0 +1,2095 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title data-i18n="title">InnovaCUM — Plateforme d'idées étudiantes</title>
+
+  <style>
+    /* ===========================
+       style.css — InnovaCUM (Dark first)
+       Partie 2 — thème B (dark)
+       =========================== */
+
+    /* ---------- Variables ---------- */
+    :root{
+      --bg:#071017;
+      --panel:#0d1419;
+      --card:#0f1720;
+      --muted:#9fb0bf;
+      --text:#e7f1f7;
+      --primary:#4ea8ff;
+      --primary-600:#2b7cff;
+      --accent:#7ef0c7;
+      --danger:#ff6b6b;
+      --glass: rgba(255,255,255,0.03);
+      --glass-2: rgba(255,255,255,0.02);
+      --glass-border: rgba(255,255,255,0.04);
+      --radius:12px;
+      --shadow: 0 10px 30px rgba(2,6,23,0.7);
+      --transition: 240ms cubic-bezier(.2,.9,.2,1);
+      --max-width:1100px;
+      --font-sans: Inter, "Segoe UI", Roboto, system-ui, -apple-system, "Helvetica Neue", Arial;
+    }
+
+    /* ---------- Reset & base ---------- */
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,var(--bg) 0%, #061017 100%);color:var(--text);font-family:var(--font-sans);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}
+    a{color:var(--primary)}
+    .container{max-width:var(--max-width);margin:24px auto;padding:0 18px}
+
+    /* ---------- Footer style added ---------- */
+    .site-footer {
+      background: var(--panel);
+      padding: 30px 18px;
+      margin-top: 30px;
+      border-top: 1px solid var(--glass-border);
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .footer-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .footer-section h4 {
+      color: var(--text);
+      font-size: 16px;
+      margin-top: 0;
+      margin-bottom: 10px;
+    }
+    .footer-contact-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .footer-contact-list li {
+      margin-bottom: 6px;
+    }
+    .footer-contact-list a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .footer-contact-list a:hover {
+      color: var(--primary);
+    }
+    /* -------------------------------------- */
+
+
+    /* ---------- Header ---------- */
+    .site-header{background:linear-gradient(180deg, rgba(255,255,255,0.015), transparent);padding:14px;border-radius:14px;border:1px solid var(--glass-border);box-shadow:var(--shadow);position:sticky;top:12px;z-index:50}
+    .header-inner{display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:48px;height:48px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700;color:#001;background:linear-gradient(135deg,var(--primary),var(--primary-600));box-shadow:0 8px 22px rgba(43,124,255,0.12)}
+    .brand h1{font-size:18px;margin:0}
+    .tagline{font-size:13px;color:var(--muted)}
+
+    /* ---------- Header actions ---------- */
+    .header-actions{display:flex;gap:8px;align-items:center}
+    .header-actions select{background:transparent;border:1px solid var(--glass-border);color:var(--text);padding:8px;border-radius:999px}
+    .btn{background:var(--primary);color:#001;border:none;padding:10px 12px;border-radius:10px;font-weight:700;cursor:pointer;transition:all var(--transition);box-shadow:0 8px 18px rgba(30,120,255,0.06)}
+    .btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(2,6,23,0.6)}
+    .btn.ghost{background:transparent;color:var(--primary);border:1px solid var(--glass-border);font-weight:600}
+    .btn.small{padding:6px 8px;font-size:13px}
+    .btn.danger{background:var(--danger);color:#111}
+
+    /* ---------- Hero ---------- */
+    .hero{display:flex;justify-content:space-between;gap:12px;margin-top:18px;padding:22px;border-radius:14px;border:1px solid var(--glass-border);background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);box-shadow:var(--shadow)}
+    .hero-left{flex:1}
+    .hero-right{width:240px}
+    .hero h2{font-size:22px;margin:0;font-weight:700}
+    .hero .lead{color:var(--muted);margin-top:8px}
+
+    /* ---------- Grid layout ---------- */
+    .grid{display:grid;grid-template-columns:1fr 360px;gap:18px;margin-top:18px}
+    @media (max-width:1000px){.grid{grid-template-columns:1fr}}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.005));padding:18px;border-radius:var(--radius);border:1px solid var(--glass-border);backdrop-filter:blur(1px);box-shadow:var(--shadow)}
+    .stats{padding:14px}
+    .main-column{min-width:0}
+    .right-column{min-width:0}
+    .panel{margin-top:18px}
+    .panel-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+    .panel-actions{display:flex;gap:8px;align-items:center}
+
+    /* ---------- Forms / inputs ---------- */
+    label{display:block;font-weight:600;font-size:14px;margin-top:10px;margin-bottom:4px}
+    input:not([type="checkbox"]):not([type="radio"]),textarea,select{width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--glass-border);background:var(--panel);color:var(--text);font-family:inherit}
+    textarea{resize:vertical;min-height:80px}
+    input:focus,textarea:focus,select:focus{border-color:var(--primary);outline:none}
+    .row{display:flex;gap:12px}
+    .row .col{flex:1}
+    .form-actions{margin-top:16px;display:flex;gap:8px}
+
+    /* ---------- Gallery / Idea grid ---------- */
+    .ideas-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+    .idea-card{padding:12px;border-radius:12px;background:var(--panel);border:1px solid var(--glass-border);position:relative;transition:all var(--transition)}
+    .idea-card:hover{transform:translateY(-2px);box-shadow:0 12px 20px rgba(2,6,23,0.6);cursor:pointer}
+    .idea-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+    .idea-title{font-size:16px;margin:0}
+    .idea-badge{font-size:12px;padding:3px 8px;border-radius:999px;color:#001;background:var(--accent);font-weight:700}
+    .idea-desc{font-size:14px;color:var(--muted);max-height:60px;overflow:hidden;text-overflow:ellipsis;margin:0}
+    .idea-actions{margin-top:12px;display:flex;gap:8px}
+    .like-btn{position:absolute;top:10px;right:10px;background:rgba(0,0,0,0.4);border:none;border-radius:999px;color:var(--danger);padding:4px 8px;font-size:12px;cursor:pointer;font-weight:700}
+    .idea-image{height:120px;width:100%;object-fit:cover;border-radius:8px;margin-bottom:8px}
+    .list-small .item{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px dashed var(--glass-2)}
+    .list-small .item:last-child{border-bottom:none}
+
+    /* ---------- Filters ---------- */
+    .filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    .filters input[type="search"]{width:200px}
+    @media (max-width:600px){.filters input[type="search"]{width:100%}}
+
+    /* ---------- Modals ---------- */
+    .modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.8);display:flex;justify-content:center;align-items:center;z-index:1000}
+    .modal.hidden{display:none}
+    .modal-content{width:min(90vw, 750px);padding:24px;background:var(--card);border-radius:14px;max-height:90vh;overflow-y:auto}
+    .modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--glass-border)}
+    .modal-footer{margin-top:12px;padding-top:12px;border-top:1px solid var(--glass-border)}
+
+    /* ---------- Slide panel (Proposals) ---------- */
+    .slide-panel{position:fixed;right:0;top:0;width:400px;height:100%;background:var(--bg);box-shadow:-4px 0 16px rgba(0,0,0,0.3);transform:translateX(100%);transition:transform 300ms ease-out;z-index:900}
+    .slide-panel.hidden{display:none}
+    .slide-panel.open{transform:translateX(0)}
+    .slide-panel .card{height:100%;padding:18px}
+    .slide-panel form{overflow-y:auto;max-height:calc(100% - 70px)}
+
+    /* ---------- Theme toggle (temp) ---------- */
+    /* .dark class is added to body for light theme */
+    .dark{
+      --bg:#fff;
+      --panel:#f0f4f8;
+      --card:#fff;
+      --muted:#5c6b73;
+      --text:#1a202c;
+      --primary:#007bff;
+      --primary-600:#0056b3;
+      --accent:#17a2b8;
+      --danger:#dc3545;
+      --glass: rgba(0,0,0,0.03);
+      --glass-2: rgba(0,0,0,0.02);
+      --glass-border: rgba(0,0,0,0.1);
+      --shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    .dark .btn{color:#fff}
+    .dark .logo{color:var(--text);background:var(--primary)}
+    .dark .btn.ghost{color:var(--primary);border-color:var(--primary)}
+    .dark .btn.danger{color:#fff}
+
+    /* ---------- Utilities ---------- */
+    .hidden{display:none!important}
+    .small{font-size:13px}
+    .meta{color:var(--muted)}
+    .kbd{background:var(--panel);padding:2px 4px;border-radius:4px;font-family:monospace;font-size:12px}
+    .spinner{border:4px solid rgba(0,0,0,.1);border-left-color:var(--primary);border-radius:50%;width:20px;height:20px;animation:spin 1s linear infinite;display:inline-block}
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    /* ---------- Toast (small feedback) ---------- */
+    .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:28px;background:rgba(0,0,0,0.6);padding:10px 14px;border-radius:10px;color:var(--text);border:1px solid var(--glass-border);z-index:3000;box-shadow:0 8px 26px rgba(2,6,23,0.6);opacity:0;transition:opacity 300ms ease-in-out}
+    .toast.success{background:linear-gradient(90deg, rgba(46, 204, 113, 0.08), rgba(78,168,255,0.02));color:var(--accent)}
+    .toast.error{background:linear-gradient(90deg, rgba(255, 99, 71, 0.06), rgba(255,255,255,0.02));color:var(--danger)}
+
+    /* ---------- Responsive tweaks ---------- */
+    @media (max-width:900px){
+      .header-inner{flex-direction:column;gap:8px;align-items:flex-start}
+      .hero{flex-direction:column}
+      .slide-panel{position:fixed;right:0;top:0;width:100%;height:60%;transform:translateY(110%);left:0;right:0}
+      .slide-panel.open{transform:translateY(0)}
+      .slide-panel .card{padding:12px}
+      .slide-panel form{max-height:calc(100% - 100px)}
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width:550px){
+      .container{padding:0 12px}
+      .filters{flex-direction:column;align-items:stretch}
+      .filters input[type="search"]{width:100%}
+      .filters select{width:100%}
+    }
+  </style>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+
+  </head>
+<body>
+  <header id="header" class="site-header" role="banner">
+    <div class="container header-inner">
+      <div class="brand">
+        <h1 id="site-title" class="logo" data-i18n="brand">InnovaCUM</h1>
+        <div class="tagline small" data-i18n="tagline">Plateforme pour déposer et financer des idées étudiantes</div>
+      </div>
+
+      <div class="header-actions" id="header-actions">
+        <button id="btn-register-top" class="btn" data-i18n="btn_register">Inscription</button>
+        <button id="btn-login-top" class="btn ghost" data-i18n="btn_login">Connexion</button>
+
+        <select id="lang-select" aria-label="Lang" title="Langue">
+          <option value="fr">FR</option>
+          <option value="en">EN</option>
+          <option value="ar">AR</option>
+        </select>
+
+        <button id="theme-toggle" class="btn ghost" title="Toggle theme">☾</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="app">
+    <section class="hero card" id="hero">
+      <div class="hero-left">
+        <h2 data-i18n="hero_title">Dépose ton projet, trouve des partenaires</h2>
+        <p class="lead" data-i18n="hero_lead">Dépose ton projet, cherche des partenaires ou des investisseurs, découvre d'autres idées et collabore.</p>
+        <div class="hero-ctas">
+          <button class="btn" id="cta-deposit" data-i18n="cta_deposit">Déposer une idée</button>
+          <button class="btn ghost" id="cta-gallery" data-i18n="cta_gallery">Voir la galerie</button>
+          <button class="btn ghost" id="cta-proposals" data-i18n="cta_partners">Partenariats / Investisseurs</button>
+        </div>
+        <p class="small meta" data-i18n="hero_note">Toutes les données sont stockées localement (localStorage).</p>
+      </div>
+
+      <div class="hero-right">
+        <div class="card stats">
+          <div><span data-i18n="stats_users">Utilisateurs</span>: <strong id="stat-users">0</strong></div>
+          <div><span data-i18n="stats_ideas">Idées</span>: <strong id="stat-ideas">0</strong></div>
+          <div><span data-i18n="stats_proposals">Propositions</span>: <strong id="stat-proposals">0</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid" id="main-grid">
+
+      <div class="main-column">
+
+        <section id="gallery-panel" class="card panel">
+          <div class="panel-header">
+            <h3 data-i18n="gallery_title">Galerie des idées</h3>
+            <div class="panel-actions">
+              <div class="filters" id="gallery-filters">
+                <input type="search" id="search-key" placeholder="Recherche (titre, description, auteur)" data-i18n-placeholder="ph_search" />
+                <select id="filter-category" aria-label="Filtre catégorie">
+                  <option value="" data-i18n="filter_all">Tous domaines</option>
+                  <option value="tech">Tech</option>
+                  <option value="sante">Santé</option>
+                  <option value="environnement">Environnement</option>
+                  <option value="autre">Autre</option>
+                </select>
+                <select id="filter-label" aria-label="Filtre label">
+                  <option value="" data-i18n="filter_all_labels">Tous labels</option>
+                  <option value="logo">Logo</option>
+                  <option value="prototype">Prototype</option>
+                  <option value="brevet">Brevet</option>
+                  <option value="autre">Autre</option>
+                </select>
+                <select id="sort-by" aria-label="Trier par">
+                  <option value="newest" data-i18n="sort_newest">Plus récent</option>
+                  <option value="oldest" data-i18n="sort_oldest">Plus ancien</option>
+                  <option value="mostLiked" data-i18n="sort_most_liked">Plus likés</option>
+                </select>
+                <button id="btn-clear-filters" class="btn ghost btn-small" data-i18n="btn_reset">Réinitialiser</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="ideas" class="ideas-grid" aria-live="polite">
+            </div>
+
+          <div id="ideas-container" class="ideas-grid hidden" aria-live="polite">
+            </div>
+        </section>
+
+        <section id="deposit-panel" class="card panel">
+          <h3 data-i18n="deposit_title">Déposer une idée</h3>
+          <p class="small" data-i18n="deposit_note">La soumission d'une idée nécessite une connexion (rôle étudiant).</p>
+
+          <form id="idea-form" novalidate>
+            <label for="idea-title" data-i18n="lbl_title">Titre *</label>
+            <input id="idea-title" type="text" required />
+
+            <label for="idea-desc" data-i18n="lbl_description">Description *</label>
+            <textarea id="idea-desc" required></textarea>
+
+            <div class="row">
+              <div class="col">
+                <label for="idea-category" data-i18n="lbl_category">Catégorie *</label>
+                <select id="idea-category" required>
+                  <option value="">--</option>
+                  <option value="tech">Tech</option>
+                  <option value="sante">Santé</option>
+                  <option value="environnement">Environnement</option>
+                  <option value="autre">Autre</option>
+                </select>
+              </div>
+              <div class="col">
+                <label for="idea-labeltype" data-i18n="lbl_labeltype">Type de label *</label>
+                <select id="idea-labeltype" required>
+                  <option value="">--</option>
+                  <option value="logo">Logo</option>
+                  <option value="prototype">Prototype</option>
+                  <option value="brevet">Brevet</option>
+                  <option value="autre">Autre</option>
+                </select>
+              </div>
+            </div>
+
+            <label for="idea-contact" data-i18n="lbl_contact">Email de contact *</label>
+            <input id="idea-contact" type="email" required />
+
+            <label for="idea-image" data-i18n="lbl_image">Upload image (.png du label) *</label>
+            <input id="idea-image" type="file" accept="image/png" />
+
+            <div class="form-actions">
+              <button class="btn" id="btn-submit-idea" type="submit" data-i18n="btn_submit_idea">Ajouter à la galerie</button>
+              <button class="btn ghost" id="btn-clear-idea" type="button" data-i18n="btn_clear">Effacer</button>
+            </div>
+            <p id="deposit-feedback" class="small" aria-live="polite"></p>
+          </form>
+        </section>
+
+      </div> <aside class="right-column">
+
+        <div class="card panel" id="auth-panel">
+          <h4 data-i18n="auth_title">Compte</h4>
+          <div id="auth-forms">
+            <h5 data-i18n="lbl_login">Connexion</h5>
+            <button id="btn-open-auth" class="btn small" data-i18n="btn_login">Connexion</button>
+            <p style="margin:10px 0 0 0">
+              <span data-i18n="lbl_register">Pas de compte ?</span>
+              <button id="btn-open-auth-2" class="btn ghost small" data-i18n="btn_register">Inscription</button>
+            </p>
+          </div>
+
+          <div id="account-info" class="hidden">
+            <p style="margin:0 0 8px 0" data-i18n="welcome">Bienvenue,</p>
+            <strong id="welcome-user">User Name (email@dom)</strong>
+            <div class="small meta" style="margin-top:4px">
+              <span data-i18n="lbl_role">Rôle</span>: <strong id="user-role"></strong><br/>
+              <span data-i18n="lbl_university">Université</span>: <strong id="user-univ"></strong>
+            </div>
+            <button id="btn-logout" class="btn danger small" style="margin-top:12px" data-i18n="btn_logout">Déconnexion</button>
+          </div>
+        </div>
+
+        <div class="card panel" id="proposals-panel">
+          <h4 data-i18n="proposals_title">Proposer un Partenariat/Financement</h4>
+          <p class="small" data-i18n="proposals_note">Contacter l'auteur d'une idée pour proposer un partenariat, un financement ou un développement.</p>
+
+          <form id="proposal-form-sidebar">
+            <label data-i18n="lbl_idea">Idée concernée</label>
+            <select id="proposal-idea"></select>
+
+            <label data-i18n="lbl_proposal_type">Type de proposition</label>
+            <select id="proposal-type">
+              <option value="partenariat" data-i18n="opt_partnership">Partenariat</option>
+              <option value="financement" data-i18n="opt_financing">Financement</option>
+              <option value="developpement" data-i18n="opt_development">Développement</option>
+            </select>
+
+            <label data-i18n="lbl_message">Message</label>
+            <textarea id="proposal-message"></textarea>
+
+            <label data-i18n="lbl_contact_email">Email de contact</label>
+            <input id="proposal-email" type="email" />
+
+            <div class="form-actions">
+              <button id="btn-send-proposal" class="btn" data-i18n="btn_send_proposal">Envoyer proposition</button>
+              <button id="btn-clear-proposal" class="btn ghost" data-i18n="btn_clear">Effacer</button>
+            </div>
+            <div style="margin-top:10px">
+              <h5 data-i18n="my_proposals_title">Mes propositions envoyées</h5>
+              <div id="proposal-list" class="small">Aucune proposition.</div>
+            </div>
+          </form>
+        </div>
+
+        <div class="card panel hidden" id="admin-panel">
+          <h4 data-i18n="admin_title">Administration</h4>
+          <p class="small" data-i18n="admin_note">Outils réservés aux administrateurs : modération, export/import JSON, réinitialisation.</p>
+          
+          <div class="form-actions">
+            <button id="btn-export" class="btn" data-i18n="btn_export">Exporter JSON</button>
+            <label class="btn ghost" style="cursor:pointer">
+              <span data-i18n="btn_import">Importer JSON</span>
+              <input id="import-file" type="file" accept=".json" style="display:none" />
+            </label>
+            <button id="btn-reset" class="btn danger" data-i18n="btn_reset">Réinitialiser tout</button>
+          </div>
+
+          <div style="margin-top:12px; border-top:1px solid var(--glass-border); padding-top:12px">
+            <h5 data-i18n="admin_ideas">Idées à modérer</h5>
+            <div id="admin-ideas" class="list-small">Aucune idée.</div>
+            
+            <h5 data-i18n="admin_proposals" style="margin-top:10px">Propositions reçues</h5>
+            <div id="admin-proposals" class="list-small">Aucune proposition.</div>
+          </div>
+        </div>
+
+      </aside>
+    </div>
+
+    <div id="idea-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="idea-title">
+      <div class="modal-content card">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <h3 id="idea-modal-title">Détails de l'idée</h3>
+          <button class="btn ghost" id="idea-close-btn">✕</button>
+        </div>
+
+        <div id="idea-modal-body" style="margin-top:12px">
+          </div>
+
+        <div style="margin-top:16px; border-top:1px solid var(--glass-border); padding-top:12px; display:flex; gap:8px">
+          <button id="btn-open-proposal-part" class="btn small" data-i18n="btn_propose_part">Proposer Partenariat</button>
+          <button id="btn-open-proposal-fund" class="btn small ghost" data-i18n="btn_propose_fund">Proposer Financement</button>
+          <button id="btn-download-pdf" class="btn ghost small" data-i18n="btn_download_pdf">Exporter PDF</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-section">
+        <h4>InnovaCUM</h4>
+        <p>Plateforme pour la communauté estudiantine.</p>
+        <p class="small">© 2025 Tous droits réservés.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Contact</h4>
+        <ul class="footer-contact-list">
+          <li><strong>Adresse:</strong> Hai Chouhada-Maghnia, Tlemcen</li>
+          <li><strong>Email:</strong> <a href="mailto:fodil@cu-maghnia.dz">fodil@cu-maghnia.dz</a></li>
+          <li><strong>Téléphone:</strong> <a href="tel:+213550139987">+213 550 13 99 87</a></li>
+          <li><strong>Fax:</strong> +213 550 13 99 87</li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <aside id="proposal-panel" class="slide-panel hidden" aria-hidden="true">
+    <div class="card" style="padding:12px">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h4 id="proposal-panel-title">Proposer</h4>
+        <button class="btn ghost" id="proposal-close">✕</button>
+      </div>
+      <p class="small meta" data-i18n="proposal_slide_note">Envoyer une proposition à l'auteur de l'idée.</p>
+      
+      <form id="proposal-form-slide">
+        <label data-i18n="lbl_idea">Idée concernée</label>
+        <div id="proposal-idea-display" style="font-weight:700;margin-bottom:8px"></div>
+
+        <label data-i18n="lbl_proposal_type">Type de proposition</label>
+        <select id="proposal-type-input">
+          <option value="partenariat" data-i18n="opt_partnership">Partenariat</option>
+          <option value="financement" data-i18n="opt_financing">Financement</option>
+          <option value="developpement" data-i18n="opt_development">Développement</option>
+        </select>
+
+        <label data-i18n="lbl_message">Message</label>
+        <textarea id="proposal-message-input"></textarea>
+
+        <label data-i18n="lbl_contact_email">Email de contact</label>
+        <input id="proposal-contact-input" type="email" />
+
+        <div style="margin-top:10px;display:flex;gap:8px">
+          <button class="btn" id="proposal-send-btn" type="button" data-i18n="btn_send_proposal">Envoyer proposition</button>
+          <button class="btn ghost" id="proposal-clear-btn" type="button" data-i18n="btn_clear">Effacer</button>
+        </div>
+
+        <div id="proposal-feedback" class="small" style="margin-top:8px"></div>
+      </form>
+    </div>
+  </aside>
+
+  <div id="readme-modal-2" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="readme-title-2">
+    <div class="modal-content card">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3 id="readme-title-2">README</h3>
+        <button class="btn ghost" id="readme-close-2">Fermer</button>
+      </div>
+      <div id="readme-content-2" style="margin-top:12px">
+        </div>
+    </div>
+  </div>
+  
+  <script>
+    /* PARTIE 3 — app.js
+       InnovaCUM — logique complète
+       - Auth modal (pro)
+       - Ideas CRUD + immediate render
+       - Proposal slide-in + .eml generation
+       - PDF export
+       - Export/Import JSON, Reset
+       - Multilang basic
+       - Toaster notifications
+    */
+
+    document.addEventListener('DOMContentLoaded', () => {
+
+      /* ---------------------------
+         Storage keys & initial data
+      ---------------------------- */
+      const KEY_USERS = 'ic_users_v1';
+      const KEY_IDEAS = 'ic_ideas_v1';
+      const KEY_PROPOSALS = 'ic_proposals_v1';
+      const KEY_SESSION = 'ic_session_v1';
+
+      let users = JSON.parse(localStorage.getItem(KEY_USERS) || '[]');
+      let ideas = JSON.parse(localStorage.getItem(KEY_IDEAS) || '[]');
+      let proposals = JSON.parse(localStorage.getItem(KEY_PROPOSALS) || '[]');
+      let currentUser = JSON.parse(sessionStorage.getItem(KEY_SESSION) || 'null');
+
+      // ensure at least demo admin/student exist
+      if (!users.find(u => u.email === 'admin@cu-maghnia.dz')) {
+        users.push({ id: uid(), name: 'Admin Demo', email: 'admin@cu-maghnia.dz', password: 'admin', university: 'Innova', role: 'admin' });
+      }
+      if (!users.find(u => u.email === 'fodil@cu-maghnia.dz')) {
+        users.push({ id: uid(), name: 'Fodil Demo', email: 'fodil@cu-maghnia.dz', password: 'demo', university: 'Université', role: 'student' });
+      }
+      saveAll();
+
+      /* ---------------------------
+         Utility helpers
+      ---------------------------- */
+      function uid() { return 'u' + Date.now() + Math.floor(Math.random() * 9999); }
+      function iid() { return 'i' + Date.now() + Math.floor(Math.random() * 9999); }
+      function pid() { return 'p' + Date.now() + Math.floor(Math.random() * 9999); }
+
+      function saveAll() {
+        localStorage.setItem(KEY_USERS, JSON.stringify(users, null, 2));
+        localStorage.setItem(KEY_IDEAS, JSON.stringify(ideas, null, 2));
+        localStorage.setItem(KEY_PROPOSALS, JSON.stringify(proposals, null, 2));
+        renderStats();
+      }
+      function saveSession() {
+        if (currentUser) sessionStorage.setItem(KEY_SESSION, JSON.stringify(currentUser));
+        else sessionStorage.removeItem(KEY_SESSION);
+        renderAuthUI();
+      }
+
+      function showToast(text, type = 'success', ms = 2200) {
+        const t = document.createElement('div');
+        t.className = 'toast ' + (type === 'error' ? 'error' : 'success');
+        t.innerText = text;
+        document.body.appendChild(t);
+        setTimeout(() => t.style.opacity = '1', 20);
+        setTimeout(() => { t.style.opacity = '0'; setTimeout(() => t.remove(), 300); }, ms);
+      }
+
+      // safe text for insertion
+      function esc(s) { return String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])); }
+
+      /* ---------------------------
+         Translations (basic)
+      ---------------------------- */
+      let lang = 'fr';
+      const translations = {
+        fr: {
+          title: "InnovaCUM — Plateforme d'idées étudiantes",
+          brand: "InnovaCUM",
+          tagline: "Plateforme pour déposer et financer des idées étudiantes",
+          btn_register: "Inscription",
+          btn_login: "Connexion",
+          hero_title: "Dépose ton projet, trouve des partenaires",
+          hero_lead: "Dépose ton projet, cherche des partenaires ou des investisseurs, découvre d'autres idées et collabore.",
+          cta_deposit: "Déposer une idée",
+          cta_gallery: "Voir la galerie",
+          cta_partners: "Partenariats / Investisseurs",
+          hero_note: "Toutes les données sont stockées localement (localStorage).",
+          stats_users: "Utilisateurs",
+          stats_ideas: "Idées",
+          stats_proposals: "Propositions",
+          gallery_title: "Galerie des idées",
+          ph_search: "Recherche (titre, description, auteur)",
+          filter_all: "Tous domaines",
+          filter_all_labels: "Tous labels",
+          sort_newest: "Plus récent",
+          sort_oldest: "Plus ancien",
+          sort_most_liked: "Plus likés",
+          btn_reset: "Réinitialiser",
+          deposit_title: "Déposer une idée",
+          deposit_note: "La soumission d'une idée nécessite une connexion (rôle étudiant).",
+          lbl_title: "Titre *",
+          lbl_description: "Description *",
+          lbl_category: "Catégorie *",
+          lbl_labeltype: "Type de label *",
+          lbl_contact: "Email de contact *",
+          lbl_image: "Upload image (.png du label) *",
+          btn_submit_idea: "Ajouter à la galerie",
+          btn_clear: "Effacer",
+          auth_title: "Compte",
+          lbl_login: "Connexion",
+          lbl_register: "Pas de compte ?",
+          welcome: "Bienvenue,",
+          lbl_role: "Rôle",
+          lbl_university: "Université",
+          btn_logout: "Déconnexion",
+          proposals_title: "Proposer un Partenariat/Financement",
+          proposals_note: "Contacter l'auteur d'une idée pour proposer un partenariat, un financement ou un développement.",
+          lbl_idea: "Idée concernée",
+          lbl_proposal_type: "Type de proposition",
+          opt_partnership: "Partenariat",
+          opt_financing: "Financement",
+          opt_development: "Développement",
+          lbl_message: "Message",
+          lbl_contact_email: "Email de contact",
+          btn_send_proposal: "Envoyer proposition",
+          my_proposals_title: "Mes propositions envoyées",
+          admin_title: "Administration",
+          admin_note: "Outils réservés aux administrateurs : modération, export/import JSON, réinitialisation.",
+          btn_export: "Exporter JSON",
+          btn_import: "Importer JSON",
+          admin_ideas: "Idées à modérer",
+          admin_proposals: "Propositions reçues",
+          btn_propose_part: "Proposer Partenariat",
+          btn_propose_fund: "Proposer Financement",
+          btn_download_pdf: "Exporter PDF",
+          proposal_slide_note: "Envoyer une proposition à l'auteur de l'idée."
+        },
+        en: {
+          title: "InnovaCUM — Student ideas platform",
+          brand: "InnovaCUM",
+          tagline: "Platform to submit and fund student ideas",
+          btn_register: "Register",
+          btn_login: "Login",
+          hero_title: "Submit your project, find partners",
+          hero_lead: "Submit your project, look for partners or investors, discover other ideas and collaborate.",
+          cta_deposit: "Submit an Idea",
+          cta_gallery: "View Gallery",
+          cta_partners: "Partnerships / Investors",
+          hero_note: "All data is stored locally (localStorage).",
+          stats_users: "Users",
+          stats_ideas: "Ideas",
+          stats_proposals: "Proposals",
+          gallery_title: "Ideas Gallery",
+          ph_search: "Search (title, description, author)",
+          filter_all: "All domains",
+          filter_all_labels: "All labels",
+          sort_newest: "Newest",
+          sort_oldest: "Oldest",
+          sort_most_liked: "Most Liked",
+          btn_reset: "Reset",
+          deposit_title: "Submit an Idea",
+          deposit_note: "Submitting an idea requires login (student role).",
+          lbl_title: "Title *",
+          lbl_description: "Description *",
+          lbl_category: "Category *",
+          lbl_labeltype: "Label Type *",
+          lbl_contact: "Contact Email *",
+          lbl_image: "Upload image (.png for label) *",
+          btn_submit_idea: "Add to Gallery",
+          btn_clear: "Clear",
+          auth_title: "Account",
+          lbl_login: "Login",
+          lbl_register: "No account?",
+          welcome: "Welcome,",
+          lbl_role: "Role",
+          lbl_university: "University",
+          btn_logout: "Logout",
+          proposals_title: "Propose Partnership/Funding",
+          proposals_note: "Contact the author of an idea to propose a partnership, funding, or development.",
+          lbl_idea: "Concerned Idea",
+          lbl_proposal_type: "Proposal Type",
+          opt_partnership: "Partnership",
+          opt_financing: "Financing",
+          opt_development: "Development",
+          lbl_message: "Message",
+          lbl_contact_email: "Contact Email",
+          btn_send_proposal: "Send Proposal",
+          my_proposals_title: "My Sent Proposals",
+          admin_title: "Administration",
+          admin_note: "Tools reserved for administrators: moderation, export/import JSON, reset.",
+          btn_export: "Export JSON",
+          btn_import: "Import JSON",
+          admin_ideas: "Ideas to moderate",
+          admin_proposals: "Received Proposals",
+          btn_propose_part: "Propose Partnership",
+          btn_propose_fund: "Propose Funding",
+          btn_download_pdf: "Export PDF",
+          proposal_slide_note: "Send a proposal to the idea author."
+        },
+        ar: {
+          title: "InnovaCUM — منصة أفكار الطلاب",
+          brand: "InnovaCUM",
+          tagline: "منصة لتقديم وتمويل أفكار الطلاب",
+          btn_register: "تسجيل",
+          btn_login: "تسجيل الدخول",
+          hero_title: "قدّم مشروعك، واعثر على شركاء",
+          hero_lead: "قدّم مشروعك، وابحث عن شركاء أو مستثمرين، واكتشف أفكارًا أخرى وتعاون.",
+          cta_deposit: "قدّم فكرة",
+          cta_gallery: "عرض المعرض",
+          cta_partners: "الشراكات / المستثمرون",
+          hero_note: "جميع البيانات مخزنة محليًا (localStorage).",
+          stats_users: "المستخدمون",
+          stats_ideas: "الأفكار",
+          stats_proposals: "المقترحات",
+          gallery_title: "معرض الأفكار",
+          ph_search: "بحث (العنوان، الوصف، المؤلف)",
+          filter_all: "جميع المجالات",
+          filter_all_labels: "جميع التصنيفات",
+          sort_newest: "الأحدث",
+          sort_oldest: "الأقدم",
+          sort_most_liked: "الأكثر إعجابًا",
+          btn_reset: "إعادة تعيين",
+          deposit_title: "تقديم فكرة",
+          deposit_note: "يتطلب تقديم فكرة تسجيل الدخول (دور طالب).",
+          lbl_title: "العنوان *",
+          lbl_description: "الوصف *",
+          lbl_category: "الفئة *",
+          lbl_labeltype: "نوع التصنيف *",
+          lbl_contact: "البريد الإلكتروني للاتصال *",
+          lbl_image: "تحميل صورة (.png للتصنيف) *",
+          btn_submit_idea: "إضافة إلى المعرض",
+          btn_clear: "مسح",
+          auth_title: "الحساب",
+          lbl_login: "تسجيل الدخول",
+          lbl_register: "ليس لديك حساب؟",
+          welcome: "مرحباً بك،",
+          lbl_role: "الدور",
+          lbl_university: "الجامعة",
+          btn_logout: "تسجيل الخروج",
+          proposals_title: "اقتراح شراكة/تمويل",
+          proposals_note: "اتصل بمؤلف الفكرة لاقتراح شراكة أو تمويل أو تطوير.",
+          lbl_idea: "الفكرة المعنية",
+          lbl_proposal_type: "نوع الاقتراح",
+          opt_partnership: "شراكة",
+          opt_financing: "تمويل",
+          opt_development: "تطوير",
+          lbl_message: "الرسالة",
+          lbl_contact_email: "البريد الإلكتروني للاتصال",
+          btn_send_proposal: "إرسال الاقتراح",
+          my_proposals_title: "مقترحاتي المرسلة",
+          admin_title: "الإدارة",
+          admin_note: "أدوات محجوزة للمسؤولين: الإشراف، تصدير/استيراد JSON، إعادة تعيين.",
+          btn_export: "تصدير JSON",
+          btn_import: "استيراد JSON",
+          admin_ideas: "الأفكار للإشراف",
+          admin_proposals: "المقترحات المستلمة",
+          btn_propose_part: "اقتراح شراكة",
+          btn_propose_fund: "اقتراح تمويل",
+          btn_download_pdf: "تصدير PDF",
+          proposal_slide_note: "إرسال اقتراح إلى مؤلف الفكرة."
+        }
+      };
+      function translatePage() {
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.getAttribute('data-i18n');
+          if (translations[lang] && translations[lang][key]) el.innerText = translations[lang][key];
+        });
+        document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+          const key = el.getAttribute('data-i18n-placeholder');
+          if (translations[lang] && translations[lang][key]) el.placeholder = translations[lang][key];
+        });
+        // html title
+        if (translations[lang] && translations[lang].title) document.title = translations[lang].title;
+      }
+      const langSelect = document.getElementById('lang-select');
+      if (langSelect) {
+        langSelect.value = lang;
+        langSelect.addEventListener('change', e => { lang = e.target.value; translatePage(); });
+      }
+      translatePage();
+
+      /* ---------------------------
+         Render stats
+      ---------------------------- */
+      function renderStats() {
+        const su = document.getElementById('stat-users');
+        const si = document.getElementById('stat-ideas');
+        const sp = document.getElementById('stat-proposals');
+        if (su) su.innerText = users.length;
+        if (si) si.innerText = ideas.length;
+        if (sp) sp.innerText = proposals.length;
+      }
+      renderStats();
+
+      /* ---------------------------
+         AUTH UI (modal created dynamically)
+         We'll create a modal that implements the professional auth UI,
+         using unique input IDs (modal-*) to avoid collisions with sidebar forms.
+      ---------------------------- */
+      // create auth modal HTML
+      const authModalHtml = `
+        <div id="ic-auth-modal" class="modal hidden" aria-hidden="true">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h3>Connexion / Inscription</h3>
+              <button id="ic-auth-close" class="btn ghost">✕</button>
+            </div>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px">
+              <div style="flex:1;min-width:260px">
+                <div style="display:flex;gap:8px;margin-bottom:8px">
+                  <button id="ic-tab-login" class="btn small">Connexion</button>
+                  <button id="ic-tab-register" class="btn ghost small">Créer un compte</button>
+                </div>
+
+                <div id="ic-login-box">
+                  <label>Email</label>
+                  <input id="modal-login-email" type="email" />
+                  <label>Mot de passe</label>
+                  <div style="display:flex;gap:8px">
+                    <input id="modal-login-pass" type="password" />
+                    <button id="modal-toggle-login-pass" class="btn ghost small">Voir</button>
+                  </div>
+                  <div style="margin-top:10px;display:flex;gap:8px">
+                    <button id="modal-do-login" class="btn">Se connecter</button>
+                    <button id="modal-login-cancel" class="btn ghost">Annuler</button>
+                    <div id="modal-login-spinner" style="display:none;margin-left:8px" class="spinner"></div>
+                  </div>
+                  <div id="modal-login-feedback" class="small" style="color:var(--danger);margin-top:8px"></div>
+                </div>
+
+                <div id="ic-register-box" class="hidden">
+                  <label>Nom complet</label><input id="modal-reg-name" />
+                  <label>Email</label><input id="modal-reg-email" type="email" />
+                  <label>Mot de passe</label>
+                  <div style="display:flex;gap:8px"><input id="modal-reg-pass" type="password" /><button id="modal-toggle-reg-pass" class="btn ghost small">Voir</button></div>
+                  <label>Confirmer mot de passe</label><input id="modal-reg-pass2" type="password" />
+                  <div style="margin-top:6px"><small id="modal-pw-strength" class="small">Force: -</small></div>
+                  <label>Université</label><input id="modal-reg-univ" />
+                  <label>Rôle</label>
+                  <select id="modal-reg-role"><option value="student">Étudiant</option><option value="investisseur">Investisseur</option></select>
+                  <div style="margin-top:8px;display:flex;gap:8px"><button id="modal-do-register" class="btn">S'inscrire</button><button id="modal-reg-cancel" class="btn ghost">Annuler</button></div>
+                  <div id="modal-reg-feedback" class="small" style="color:var(--danger);margin-top:8px"></div>
+                </div>
+              </div>
+
+              <div style="width:320px" class="card">
+                <h4 style="margin:0">Pourquoi créer un compte ?</h4>
+                <ul style="padding-left:18px;color:var(--muted);margin-top:8px">
+                  <li>Déposer et gérer vos idées</li>
+                  <li>Recevoir des propositions</li>
+                  <li>Proposer et négocier des partenariats</li>
+                </ul>
+                <div style="margin-top:12px">
+                  <small class="small">Démo admin: <span class="kbd">admin@cu-maghnia.dz / admin</span></small><br/>
+                  <small class="small">Démo étudiant: <span class="kbd">fodil@cu-maghnia.dz / demo</span></small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      document.body.insertAdjacentHTML('beforeend', authModalHtml);
+
+      // references
+      const icAuthModal = document.getElementById('ic-auth-modal');
+      const icAuthClose = document.getElementById('ic-auth-close');
+      const icTabLogin = document.getElementById('ic-tab-login');
+      const icTabRegister = document.getElementById('ic-tab-register');
+      const icLoginBox = document.getElementById('ic-login-box');
+      const icRegisterBox = document.getElementById('ic-register-box');
+
+      // show / hide modal
+      function openAuthModal() { icAuthModal.classList.remove('hidden'); document.body.style.overflow = 'hidden'; }
+      function closeAuthModal() { icAuthModal.classList.add('hidden'); document.body.style.overflow = 'auto'; }
+
+      document.getElementById('btn-register-top')?.addEventListener('click', () => { openAuthModal(); showRegister(); });
+      document.getElementById('btn-login-top')?.addEventListener('click', () => { openAuthModal(); showLogin(); });
+
+      // multiple triggers (sidebar buttons) if exist
+      document.getElementById('btn-open-auth')?.addEventListener('click', () => { openAuthModal(); showLogin(); });
+      document.getElementById('btn-open-auth-2')?.addEventListener('click', () => { openAuthModal(); showRegister(); }); // changed to showRegister
+      document.getElementById('btn-logout')?.addEventListener('click', () => { currentUser = null; saveSession(); showToast('Déconnecté'); renderAuthUI(); });
+      icAuthClose.addEventListener('click', closeAuthModal);
+
+      // tabs
+      icTabLogin.addEventListener('click', showLogin);
+      icTabRegister.addEventListener('click', showRegister);
+      function showLogin() {
+        icLoginBox.classList.remove('hidden');
+        icRegisterBox.classList.add('hidden');
+        icTabLogin.classList.remove('ghost'); // ensure style
+        icTabRegister.classList.add('ghost'); // ensure style
+      }
+      function showRegister() {
+        icRegisterBox.classList.remove('hidden');
+        icLoginBox.classList.add('hidden');
+        icTabRegister.classList.remove('ghost'); // ensure style
+        icTabLogin.classList.add('ghost'); // ensure style
+      }
+      showLogin(); // default tab
+
+      // password toggles
+      document.getElementById('modal-toggle-login-pass').addEventListener('click', () => {
+        const el = document.getElementById('modal-login-pass');
+        el.type = el.type === 'password' ? 'text' : 'password';
+        document.getElementById('modal-toggle-login-pass').innerText = el.type === 'password' ? 'Voir' : 'Cacher';
+      });
+      document.getElementById('modal-toggle-reg-pass').addEventListener('click', () => {
+        const el = document.getElementById('modal-reg-pass');
+        el.type = el.type === 'password' ? 'text' : 'password';
+        document.getElementById('modal-toggle-reg-pass').innerText = el.type === 'password' ? 'Voir' : 'Cacher';
+      });
+
+      // password strength
+      document.getElementById('modal-reg-pass').addEventListener('input', () => {
+        const p = document.getElementById('modal-reg-pass').value;
+        document.getElementById('modal-pw-strength').innerText = 'Force: ' + passwordStrengthLabel(p);
+      });
+      function passwordStrengthLabel(p) {
+        if (!p) return '-';
+        let score = 0; if (p.length >= 8) score++; if (/[A-Z]/.test(p)) score++; if (/[0-9]/.test(p)) score++; if (/[^A-Za-z0-9]/.test(p)) score++;
+        return ['Très faible', 'Faible', 'Moyenne', 'Bonne', 'Fort'][score];
+      }
+
+      // Register action
+      document.getElementById('modal-do-register').addEventListener('click', () => {
+        const name = document.getElementById('modal-reg-name').value.trim();
+        const email = document.getElementById('modal-reg-email').value.trim().toLowerCase();
+        const pass = document.getElementById('modal-reg-pass').value;
+        const pass2 = document.getElementById('modal-reg-pass2').value;
+        const univ = document.getElementById('modal-reg-univ').value.trim();
+        const role = document.getElementById('modal-reg-role').value;
+        const fb = document.getElementById('modal-reg-feedback'); fb.innerText = '';
+
+        if (!name || !email || !pass) { fb.innerText = 'Remplir les champs obligatoires'; return; }
+        if (pass !== pass2) { fb.innerText = 'Les mots de passe ne correspondent pas'; return; }
+        if (!validateEmail(email)) { fb.innerText = 'Email invalide'; return; }
+        if (users.find(u => u.email === email)) { fb.innerText = 'Email déjà utilisé'; return; }
+
+        const newU = { id: uid(), name, email, password: pass, university: univ || '-', role };
+        users.push(newU);
+        saveAll();
+        currentUser = newU;
+        saveSession();
+        fb.innerText = 'Inscription réussie';
+        showToast('Inscription OK. Bienvenue ' + name);
+        setTimeout(() => closeAuthModal(), 700);
+      });
+
+      // Login action (with spinner)
+      document.getElementById('modal-do-login').addEventListener('click', () => {
+        const email = document.getElementById('modal-login-email').value.trim().toLowerCase();
+        const pass = document.getElementById('modal-login-pass').value;
+        const fb = document.getElementById('modal-login-feedback'); fb.innerText = '';
+        const spinner = document.getElementById('modal-login-spinner');
+        if (!email || !pass) { fb.innerText = 'Remplir email et mot de passe'; return; }
+        // show spinner
+        spinner.style.display = 'inline-block';
+        document.getElementById('modal-do-login').disabled = true;
+
+        setTimeout(() => {
+          spinner.style.display = 'none';
+          document.getElementById('modal-do-login').disabled = false;
+          const u = users.find(x => x.email === email && x.password === pass);
+          if (!u) { fb.innerText = 'Email ou mot de passe incorrect'; return; }
+          currentUser = u;
+          saveSession();
+          document.getElementById('modal-login-feedback').innerText = 'Connexion OK';
+          showToast('Bienvenue ' + (u.name || u.email));
+          setTimeout(() => closeAuthModal(), 400);
+        }, 700); // simulate loading
+      });
+
+      document.getElementById('modal-login-cancel').addEventListener('click', closeAuthModal);
+      document.getElementById('modal-reg-cancel').addEventListener('click', closeAuthModal);
+
+      // validate email helper
+      function validateEmail(e) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+      }
+
+      /* ---------------------------
+         AUTH UI update (sidebar & admin tools)
+      ---------------------------- */
+      function renderAuthUI() {
+        // sidebar elements
+        const accInfo = document.getElementById('account-info');
+        const authForms = document.getElementById('auth-forms');
+        const welcome = document.getElementById('welcome-user');
+        const userUniv = document.getElementById('user-univ');
+        const userRole = document.getElementById('user-role');
+        const adminPanel = document.getElementById('admin-panel');
+        const headerActions = document.getElementById('header-actions');
+
+        // Remove old top-level user info/buttons before re-rendering
+        document.querySelectorAll('#header-actions > div, #header-actions > button:not(#lang-select):not(#theme-toggle)').forEach(el => {
+          if (el.id !== 'lang-select' && el.id !== 'theme-toggle') {
+            el.remove();
+          }
+        });
+
+        if (currentUser) {
+          if (authForms) authForms.classList.add('hidden');
+          if (accInfo) accInfo.classList.remove('hidden');
+          if (welcome) welcome.innerText = `${esc(currentUser.name)} (${esc(currentUser.email)})`;
+          if (userUniv) userUniv.innerText = esc(currentUser.university || '-');
+          if (userRole) userRole.innerText = esc(currentUser.role);
+          if (currentUser.role === 'admin' && adminPanel) {
+            adminPanel.classList.remove('hidden');
+            renderAdminLists(); // refresh admin lists
+          }
+          else if (adminPanel) adminPanel.classList.add('hidden');
+
+          // replace top buttons with user email and logout
+          if (headerActions) {
+            // Find language and theme toggle to keep them
+            const langSelect = document.getElementById('lang-select');
+            const themeToggle = document.getElementById('theme-toggle');
+
+            // Clear all non-essential buttons/elements
+            Array.from(headerActions.children).forEach(child => {
+              if (child !== langSelect && child !== themeToggle) {
+                child.remove();
+              }
+            });
+
+            const userInfo = document.createElement('div');
+            userInfo.className = 'small';
+            userInfo.style.color = 'var(--muted)';
+            userInfo.innerText = esc(currentUser.email);
+            
+            const logoutBtn = document.createElement('button');
+            logoutBtn.className = 'btn ghost small';
+            logoutBtn.id = 'top-logout';
+            logoutBtn.innerText = 'Déconnexion';
+            logoutBtn.addEventListener('click', () => {
+              currentUser = null; saveSession(); showToast('Déconnecté');
+              // Re-trigger auth UI render after state change
+              renderAuthUI();
+            });
+            
+            // Re-insert existing elements to preserve order if needed, but append new ones
+            if(langSelect) headerActions.appendChild(langSelect);
+            headerActions.prepend(userInfo);
+            headerActions.appendChild(logoutBtn);
+            if(themeToggle) headerActions.appendChild(themeToggle); // ensure theme toggle is last
+          }
+          // Ensure proposal section for logged in users is rendered
+          renderUserProposals();
+
+        } else {
+          if (authForms) authForms.classList.remove('hidden');
+          if (accInfo) accInfo.classList.add('hidden');
+          if (adminPanel) adminPanel.classList.add('hidden');
+          
+          // restore top buttons if missing or just clean up
+          if (headerActions) {
+            // Clear all non-essential buttons/elements
+            const langSelect = document.getElementById('lang-select');
+            const themeToggle = document.getElementById('theme-toggle');
+            Array.from(headerActions.children).forEach(child => {
+              if (child !== langSelect && child !== themeToggle) {
+                child.remove();
+              }
+            });
+
+            // Restore original buttons
+            const regBtn = document.createElement('button');
+            regBtn.id = 'btn-register-top';
+            regBtn.className = 'btn';
+            regBtn.setAttribute('data-i18n', 'btn_register');
+            regBtn.innerText = translations[lang].btn_register || 'Inscription';
+            regBtn.addEventListener('click', () => { openAuthModal(); showRegister(); });
+
+            const loginBtn = document.createElement('button');
+            loginBtn.id = 'btn-login-top';
+            loginBtn.className = 'btn ghost';
+            loginBtn.setAttribute('data-i18n', 'btn_login');
+            loginBtn.innerText = translations[lang].btn_login || 'Connexion';
+            loginBtn.addEventListener('click', () => { openAuthModal(); showLogin(); });
+
+            headerActions.prepend(loginBtn);
+            headerActions.prepend(regBtn);
+          }
+        }
+      }
+      renderAuthUI();
+
+      // Theme toggle listener (needs to be re-attached if header is re-rendered)
+      document.getElementById('theme-toggle')?.addEventListener('click', () => document.documentElement.classList.toggle('dark')); // Using document.documentElement for better practice
+      
+      /* ---------------------------
+         Idea posting (immediate insert)
+      ---------------------------- */
+      let pendingImageBase64 = '';
+      const fileInput = document.getElementById('idea-image');
+      if (fileInput) {
+        fileInput.addEventListener('change', (ev) => {
+          const f = ev.target.files?.[0];
+          if (!f) return;
+          if (!f.type.match('image/png')) { // Only accept PNG
+            showToast('Seuls les fichiers PNG sont autorisés', 'error');
+            fileInput.value = '';
+            pendingImageBase64 = '';
+            return;
+          }
+          const r = new FileReader();
+          r.onload = () => { pendingImageBase64 = r.result; };
+          r.readAsDataURL(f);
+        });
+      }
+
+      const ideaForm = document.getElementById('idea-form');
+      ideaForm?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!currentUser || currentUser.role !== 'student') {
+          showToast('Connexion requise (rôle étudiant)', 'error');
+          return;
+        }
+        
+        // Get form values (using optional chaining and fallback for safety)
+        const title = (document.getElementById('idea-title')?.value || '').trim();
+        const desc = (document.getElementById('idea-desc')?.value || '').trim();
+        const category = (document.getElementById('idea-category')?.value || '').trim();
+        const labeltype = (document.getElementById('idea-labeltype')?.value || '').trim();
+        const contact = (document.getElementById('idea-contact')?.value || '').trim();
+        const feedbackEl = document.getElementById('deposit-feedback');
+
+        if (!title || !desc || !category || !labeltype || !contact) {
+          if (feedbackEl) feedbackEl.innerText = 'Tous les champs sont obligatoires';
+          showToast('Tous les champs sont obligatoires', 'error');
+          return;
+        }
+        if (!validateEmail(contact)) {
+          if (feedbackEl) feedbackEl.innerText = 'Email de contact invalide';
+          showToast('Email de contact invalide', 'error');
+          return;
+        }
+
+        const ideaObj = {
+          id: iid(),
+          title,
+          desc,
+          category,
+          labeltype,
+          contactEmail: contact,
+          imageBase64: pendingImageBase64 || '',
+          authorId: currentUser.id,
+          author: currentUser.name || currentUser.email,
+          dateISO: new Date().toISOString(),
+          dateDisplay: new Date().toLocaleString(lang, { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
+          likes: [], // store user emails
+          state: 'nouveau',
+          comments: [] // moderation history
+        };
+
+        // add to top of list
+        ideas.unshift(ideaObj);
+        saveAll();
+        renderIdeas(); // immediate display
+
+        if (feedbackEl) {
+          feedbackEl.innerText = 'Idée publiée !';
+          setTimeout(() => feedbackEl.innerText = '', 2400);
+        }
+        ideaForm.reset();
+        pendingImageBase64 = ''; // clear image data
+        showToast('Votre idée a été publiée !');
+      });
+
+      document.getElementById('btn-clear-idea')?.addEventListener('click', () => {
+        ideaForm.reset();
+        pendingImageBase64 = '';
+        document.getElementById('deposit-feedback').innerText = '';
+      });
+
+      /* ---------------------------
+         Render ideas (gallery)
+      ---------------------------- */
+      const ideasContainer = document.getElementById('ideas');
+      function renderIdeas() {
+        if (!ideasContainer) return;
+        ideasContainer.innerHTML = '';
+
+        // 1. Filter
+        const q = (document.getElementById('search-key')?.value || '').trim().toLowerCase();
+        const catFilter = (document.getElementById('filter-category')?.value || '').trim().toLowerCase();
+        const labelFilter = (document.getElementById('filter-label')?.value || '').trim().toLowerCase();
+
+        let filteredIdeas = ideas.filter(idea => {
+          // Search filter
+          const searchMatch = !q ||
+                              esc(idea.title).toLowerCase().includes(q) ||
+                              esc(idea.desc).toLowerCase().includes(q) ||
+                              esc(idea.author).toLowerCase().includes(q);
+          
+          // Category filter
+          const catMatch = !catFilter || esc(idea.category).toLowerCase() === catFilter;
+
+          // Label filter
+          const labelMatch = !labelFilter || esc(idea.labeltype).toLowerCase() === labelFilter;
+
+          return searchMatch && catMatch && labelMatch;
+        });
+        
+        // 2. Sort
+        const sortBy = (document.getElementById('sort-by')?.value || 'newest');
+        filteredIdeas.sort((a, b) => {
+          if (sortBy === 'newest') return new Date(b.dateISO) - new Date(a.dateISO);
+          if (sortBy === 'oldest') return new Date(a.dateISO) - new Date(b.dateISO);
+          if (sortBy === 'mostLiked') return (b.likes?.length || 0) - (a.likes?.length || 0);
+          return 0;
+        });
+
+        // 3. Render
+        if (filteredIdeas.length === 0) {
+          ideasContainer.innerHTML = `<div style="grid-column: 1 / -1; color:var(--muted); padding:20px; text-align:center;">Aucune idée trouvée correspondant aux critères.</div>`;
+        }
+
+        filteredIdeas.forEach(idea => {
+          const card = document.createElement('div');
+          card.className = 'idea-card';
+          card.dataset.id = idea.id;
+
+          const imgHTML = idea.imageBase64
+            ? `<img class="idea-image" src="${idea.imageBase64}" alt="${esc(idea.title)} label image" />`
+            : `<div style="height:120px;border-radius:8px;background:linear-gradient(90deg, rgba(255,255,255,0.02), transparent);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px">Pas d'image / Logo</div>`;
+          
+          const likeCount = idea.likes?.length || 0;
+          const userHasLiked = currentUser && idea.likes.includes(currentUser.email);
+          const likeIcon = userHasLiked ? '❤️' : '🤍';
+
+          card.innerHTML = `
+            <button class="like-btn" title="Like">
+              ${likeCount} ${likeIcon}
+            </button>
+            ${imgHTML}
+            <div class="idea-head">
+              <div>
+                <strong class="idea-title">${esc(idea.title)}</strong>
+                <div class="small">${esc(idea.author)} · ${esc(idea.category)}</div>
+              </div>
+              <div><span class="idea-badge">${esc(idea.labeltype)}</span></div>
+            </div>
+            <p class="idea-desc">${esc(idea.desc.slice(0, 140))}${idea.desc.length > 140 ? '…' : ''}</p>
+            <div class="idea-actions">
+              <button class="btn small view-btn" data-id="${idea.id}">Voir</button>
+              <button class="btn ghost small pdf-btn" data-id="${idea.id}">PDF</button>
+            </div>
+          `;
+
+          ideasContainer.appendChild(card);
+
+          // like button
+          const likeBtn = card.querySelector('.like-btn');
+          likeBtn.addEventListener('click', (e) => {
+            e.stopPropagation(); // Prevent card click event (view details)
+            if (!currentUser) {
+              showToast('Connectez-vous pour liker', 'error');
+              return;
+            }
+            const userEmail = currentUser.email;
+            const arr = idea.likes || [];
+            if (arr.includes(userEmail)) idea.likes = arr.filter(x => x !== userEmail);
+            else idea.likes = [...arr, userEmail];
+            saveAll();
+            renderIdeas(); // Re-render for immediate like count update
+          });
+
+          // view details
+          card.querySelector('.view-btn')?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openIdeaModal(idea.id);
+          });
+          // also allow click on card body to open modal
+          card.addEventListener('click', () => {
+            openIdeaModal(idea.id);
+          });
+
+          // pdf
+          card.querySelector('.pdf-btn')?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            downloadIdeaPDF(idea);
+          });
+        });
+
+        // update proposal select options (sidebar)
+        updateProposalIdeaSelects();
+      }
+
+      // attach filters events
+      document.getElementById('search-key')?.addEventListener('input', renderIdeas);
+      document.getElementById('filter-category')?.addEventListener('change', renderIdeas);
+      document.getElementById('filter-label')?.addEventListener('change', renderIdeas);
+      document.getElementById('sort-by')?.addEventListener('change', renderIdeas);
+      document.getElementById('btn-clear-filters')?.addEventListener('click', () => {
+        document.getElementById('search-key').value = '';
+        document.getElementById('filter-category').value = '';
+        document.getElementById('filter-label').value = '';
+        document.getElementById('sort-by').value = 'newest';
+        renderIdeas();
+      });
+
+      renderIdeas(); // Initial gallery render
+
+      /* ---------------------------
+         Idea Details Modal (View)
+      ---------------------------- */
+      const ideaModal = document.getElementById('idea-modal');
+      const ideaCloseBtn = document.getElementById('idea-close-btn');
+
+      function openIdeaModal(ideaId) {
+        const idea = ideas.find(i => i.id === ideaId);
+        if (!idea) {
+          showToast('Idée non trouvée', 'error');
+          return;
+        }
+
+        const titleEl = document.getElementById('idea-modal-title');
+        const bodyEl = document.getElementById('idea-modal-body');
+        const adminActionArea = document.getElementById('moderation-actions');
+
+        if (titleEl) titleEl.innerText = esc(idea.title);
+        
+        // Idea details body
+        const imgHTML = idea.imageBase64
+          ? `<img style="width:100%;max-height:300px;object-fit:contain;border-radius:8px;margin-bottom:12px;" src="${idea.imageBase64}" alt="${esc(idea.title)} label image" />`
+          : '';
+        
+        let commentsHTML = '';
+        if (idea.comments && idea.comments.length > 0) {
+          commentsHTML = idea.comments.map(c => 
+            `<div class="small" style="padding:6px 0;border-bottom:1px dotted var(--glass-2)"><strong>${esc(c.by)}</strong> (${esc(c.date)}): ${esc(c.text)}</div>`
+          ).join('');
+        } else {
+          commentsHTML = `<div class="small" style="color:var(--muted)">Aucun commentaire.</div>`;
+        }
+
+        bodyEl.innerHTML = `
+          ${imgHTML}
+          <p class="lead" style="color:var(--muted)">${esc(idea.desc)}</p>
+          <div style="margin-top:10px;display:flex;gap:12px;font-size:14px;color:var(--muted)">
+            <div><strong>Auteur:</strong> ${esc(idea.author)}</div>
+            <div><strong>Catégorie:</strong> ${esc(idea.category)}</div>
+            <div><strong>Label:</strong> ${esc(idea.labeltype)}</div>
+            <div><strong>Contact:</strong> <a href="mailto:${esc(idea.contactEmail)}">${esc(idea.contactEmail)}</a></div>
+            <div><strong>Publié le:</strong> ${esc(idea.dateDisplay)}</div>
+            <div><strong>Likes:</strong> ${idea.likes?.length || 0}</div>
+            <div><strong>Statut:</strong> <span style="font-weight:700">${esc(idea.state)}</span></div>
+          </div>
+
+          <div style="margin-top:16px; border-top:1px solid var(--glass-border); padding-top:12px">
+            <h4 style="margin:0 0 8px 0">Historique de modération</h4>
+            <div id="moderation-history">${commentsHTML}</div>
+            <div id="moderation-actions" style="margin-top:10px"></div>
+          </div>
+        `;
+
+        // Re-select admin action area after body update
+        const ma = document.getElementById('moderation-actions');
+        ma.innerHTML = '';
+        
+        // Admin moderation tools (only for admin user)
+        if (currentUser && currentUser.role === 'admin') {
+          const stateOptions = ideas.reduce((acc, current) => {
+            if (!acc.includes(current.state)) acc.push(current.state);
+            return acc;
+          }, ['nouveau', 'en revue', 'approuvé', 'refusé']).sort();
+
+          const sel = document.createElement('select');
+          sel.id = 'modal-mod-state';
+          stateOptions.forEach(s => {
+            const opt = document.createElement('option');
+            opt.value = s;
+            opt.innerText = s.charAt(0).toUpperCase() + s.slice(1);
+            if (s === idea.state) opt.selected = true;
+            sel.appendChild(opt);
+          });
+          
+          const btnUpdate = document.createElement('button');
+          btnUpdate.className = 'btn small';
+          btnUpdate.innerText = 'Mettre à jour statut';
+          btnUpdate.addEventListener('click', () => {
+            const newState = document.getElementById('modal-mod-state').value;
+            if (newState && newState !== idea.state) {
+              idea.state = newState;
+              // Add comment for moderation history
+              idea.comments = idea.comments || [];
+              idea.comments.push({
+                by: 'Admin',
+                date: new Date().toLocaleString(lang, { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
+                text: `Statut mis à jour: ${newState}`
+              });
+              saveAll();
+              openIdeaModal(idea.id); // Re-open to refresh status and history
+              renderAdminLists(); // Refresh admin list
+              showToast(`Statut mis à jour à: ${newState}`);
+            } else {
+              showToast('Statut inchangé', 'error');
+            }
+          });
+
+          const inputComment = document.createElement('textarea');
+          inputComment.placeholder = 'Ajouter un commentaire de modération...';
+          inputComment.style.marginTop = '8px';
+          inputComment.style.minHeight = '60px';
+
+          const btnAdd = document.createElement('button');
+          btnAdd.className = 'btn small ghost';
+          btnAdd.innerText = 'Ajouter commentaire';
+          btnAdd.addEventListener('click', () => {
+            if (!inputComment.value.trim()) {
+              showToast('Entrez un commentaire', 'error');
+              return;
+            }
+            idea.comments = idea.comments || [];
+            idea.comments.push({
+              by: currentUser.name || 'Admin',
+              date: new Date().toLocaleString(lang, { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
+              text: inputComment.value.trim()
+            });
+            saveAll();
+            inputComment.value = '';
+            openIdeaModal(idea.id); // Re-open to refresh history
+            showToast('Commentaire ajouté');
+          });
+
+          const adminForm = document.createElement('div');
+          adminForm.style.border = '1px solid var(--primary)';
+          adminForm.style.padding = '10px';
+          adminForm.style.borderRadius = '8px';
+          adminForm.style.marginTop = '10px';
+          adminForm.innerHTML = `<h5 style="margin:0 0 8px 0">Actions Admin</h5>`;
+          adminForm.appendChild(sel);
+          adminForm.appendChild(btnUpdate);
+          adminForm.appendChild(inputComment);
+          adminForm.appendChild(btnAdd);
+          ma.appendChild(adminForm);
+        }
+        
+        // show modal
+        ideaModal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+
+        // store last selected idea id for proposals
+        ideaModal.dataset.currentIdeaId = idea.id;
+      }
+
+      ideaCloseBtn?.addEventListener('click', () => {
+        ideaModal.classList.add('hidden');
+        document.body.style.overflow = 'auto';
+      });
+
+      // PDF download button in modal
+      document.getElementById('btn-download-pdf')?.addEventListener('click', () => {
+        const id = ideaModal.dataset.currentIdeaId;
+        const idea = ideas.find(i => i.id === id);
+        if (idea) downloadIdeaPDF(idea);
+        else showToast('Idée non trouvée pour l\'export PDF', 'error');
+      });
+
+
+      // propose buttons open slide panel prefilled with idea
+      document.getElementById('btn-open-proposal-part')?.addEventListener('click', () => {
+        const id = ideaModal.dataset.currentIdeaId;
+        if (!id) { showToast('Aucune idée sélectionnée', 'error'); return; }
+        openProposalPanel(id, 'partenariat');
+      });
+      document.getElementById('btn-open-proposal-fund')?.addEventListener('click', () => {
+        const id = ideaModal.dataset.currentIdeaId;
+        if (!id) { showToast('Aucune idée sélectionnée', 'error'); return; }
+        openProposalPanel(id, 'financement');
+      });
+
+      /* ---------------------------
+         Proposal slide-panel (send .eml + store)
+      ---------------------------- */
+      const proposalPanel = document.getElementById('proposal-panel');
+      const proposalClose = document.getElementById('proposal-close');
+      proposalClose?.addEventListener('click', closeProposalPanel);
+
+      function closeProposalPanel() {
+        proposalPanel.classList.remove('open');
+        setTimeout(() => { proposalPanel.classList.add('hidden'); }, 300);
+        document.body.style.overflow = 'auto';
+      }
+
+      function openProposalPanel(ideaId, presetType = '') {
+        if (!currentUser) { showToast('Connectez-vous pour proposer', 'error'); return; }
+
+        const idea = ideas.find(i => i.id === ideaId);
+        if (!idea) { showToast('Idée non trouvée', 'error'); return; }
+
+        // Prefill form
+        document.getElementById('proposal-idea-display').innerText = esc(idea.title);
+        document.getElementById('proposal-type-input').value = presetType || 'partenariat';
+        document.getElementById('proposal-contact-input').value = currentUser.email;
+        document.getElementById('proposal-message-input').value = '';
+        document.getElementById('proposal-feedback').innerText = '';
+
+        // show panel
+        proposalPanel.classList.remove('hidden');
+        // Use requestAnimationFrame for immediate class change before transition
+        requestAnimationFrame(() => { proposalPanel.classList.add('open'); });
+        document.body.style.overflow = 'hidden';
+      }
+
+      // Send proposal action (from slide panel)
+      document.getElementById('proposal-send-btn')?.addEventListener('click', () => {
+        const titleDisplay = document.getElementById('proposal-idea-display').innerText; // Idea title is in display element
+        const idea = ideas.find(i => esc(i.title) === titleDisplay);
+        const type = document.getElementById('proposal-type-input').value;
+        const msg = document.getElementById('proposal-message-input').value.trim();
+        const contact = document.getElementById('proposal-contact-input').value.trim();
+        const fb = document.getElementById('proposal-feedback'); fb.innerText = '';
+        
+        if (!idea || !type || !msg || !contact || !validateEmail(contact)) {
+          fb.innerText = 'Veuillez remplir tous les champs et vérifier l\'email.';
+          showToast('Formulaire incomplet/invalide', 'error');
+          return;
+        }
+        if (!currentUser) { // Should be checked before opening, but re-check for safety
+          showToast('Connectez-vous pour envoyer une proposition', 'error'); return;
+        }
+
+        const p = {
+          id: pid(),
+          ideaId: idea.id,
+          ideaTitle: idea.title,
+          type: type,
+          message: msg,
+          contactEmail: contact,
+          dateISO: new Date().toISOString(),
+          dateDisplay: new Date().toLocaleString(lang, { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
+          authorId: currentUser.id,
+          fromUserName: currentUser.name || currentUser.email
+        };
+        proposals.unshift(p);
+        saveAll();
+
+        // generate .eml for user to download
+        const subject = `[InnovaCUM] Proposition ${type} — ${idea.title}`;
+        const bodyLines = [
+          `Bonjour ${idea.author || 'Auteur'},`,
+          '',
+          `Je vous contacte concernant votre idée: ${idea.title}`,
+          `Mon type de proposition est: ${type.charAt(0).toUpperCase() + type.slice(1)}`,
+          '',
+          `Message :`,
+          msg,
+          '',
+          `---`,
+          `Contact: ${contact}`,
+          `Envoyé par: ${currentUser.name || currentUser.email}`,
+          'Envoyé depuis InnovaCUM'
+        ];
+        
+        // Create the message/rfc822 structure
+        const eml = `From: ${contact}\r\nTo: ${idea.contactEmail}\r\nSubject: ${subject}\r\nContent-Type: text/plain; charset=utf-8\r\n\r\n${bodyLines.join('\r\n')}`;
+        
+        const blob = new Blob([eml], { type: 'message/rfc822' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `proposition_${idea.id}_${type}.eml`;
+        a.click();
+
+        if (fb) fb.innerText = 'Proposition enregistrée et fichier .eml généré';
+        showToast('Proposition envoyée (fichier .eml généré)');
+        
+        renderUserProposals(); // refresh sidebar list
+        renderAdminLists(); // refresh admin list
+        
+        setTimeout(() => { closeProposalPanel(); }, 900);
+      });
+
+      document.getElementById('proposal-clear-btn')?.addEventListener('click', () => {
+        document.getElementById('proposal-message-input').value = '';
+        document.getElementById('proposal-contact-input').value = currentUser ? currentUser.email : '';
+        document.getElementById('proposal-feedback').innerText = '';
+      });
+
+      // Sidebar proposal form logic (for non-modal flow)
+      document.getElementById('btn-send-proposal')?.addEventListener('click', () => {
+        const ideaSelect = document.getElementById('proposal-idea');
+        if (!ideaSelect.value) { showToast('Sélectionner une idée', 'error'); return; }
+
+        const idea = ideas.find(i => i.id === ideaSelect.value);
+        const type = document.getElementById('proposal-type')?.value;
+        const msg = document.getElementById('proposal-message')?.value.trim();
+        const contact = document.getElementById('proposal-email')?.value.trim();
+
+        // Basic validation
+        if (!idea || !type || !msg || !contact || !validateEmail(contact)) {
+          showToast('Formulaire incomplet ou email invalide', 'error'); return;
+        }
+        if (!currentUser) { showToast('Connexion requise', 'error'); return; }
+
+        // Same proposal logic as slide panel (store and generate .eml)
+        const p = {
+          id: pid(),
+          ideaId: idea.id,
+          ideaTitle: idea.title,
+          type: type,
+          message: msg,
+          contactEmail: contact,
+          dateISO: new Date().toISOString(),
+          dateDisplay: new Date().toLocaleString(lang, { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
+          authorId: currentUser.id,
+          fromUserName: currentUser.name || currentUser.email
+        };
+        proposals.unshift(p);
+        saveAll();
+
+        // generate .eml (simplified for sidebar: uses same logic)
+        const subject = `[InnovaCUM] Proposition ${type} — ${idea.title}`;
+        const bodyLines = [
+          `Bonjour ${idea.author || 'Auteur'},`,
+          '',
+          `Je vous contacte concernant votre idée: ${idea.title}`,
+          `Mon type de proposition est: ${type.charAt(0).toUpperCase() + type.slice(1)}`,
+          '',
+          `Message :`,
+          msg,
+          '',
+          `---`,
+          `Contact: ${contact}`,
+          `Envoyé par: ${currentUser.name || currentUser.email}`,
+          'Envoyé depuis InnovaCUM'
+        ];
+        
+        const eml = `From: ${contact}\r\nTo: ${idea.contactEmail}\r\nSubject: ${subject}\r\nContent-Type: text/plain; charset=utf-8\r\n\r\n${bodyLines.join('\r\n')}`;
+        
+        const blob = new Blob([eml], { type: 'message/rfc822' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `proposition_${idea.id}_${type}.eml`;
+        a.click();
+        
+        document.getElementById('proposal-form-sidebar').reset();
+        showToast('Proposition envoyée (fichier .eml généré)');
+        renderUserProposals(); // refresh sidebar list
+        renderAdminLists(); // refresh admin list
+      });
+
+
+      document.getElementById('btn-clear-proposal')?.addEventListener('click', () => {
+        document.getElementById('proposal-form-sidebar').reset();
+        document.getElementById('proposal-email').value = currentUser ? currentUser.email : '';
+      });
+
+      // Helper to populate idea selects
+      function updateProposalIdeaSelects() {
+        const selectSidebar = document.getElementById('proposal-idea');
+        if (!selectSidebar) return;
+        
+        const currentSelectedId = selectSidebar.value;
+        selectSidebar.innerHTML = '<option value="">-- Sélectionner une idée --</option>';
+
+        ideas.forEach(idea => {
+          const option = document.createElement('option');
+          option.value = idea.id;
+          option.innerText = esc(idea.title) + (idea.author ? ` (${esc(idea.author)})` : '');
+          if (idea.id === currentSelectedId) option.selected = true;
+          selectSidebar.appendChild(option);
+        });
+      }
+
+      /* ---------------------------
+         User Proposals List (sidebar)
+      ---------------------------- */
+      function renderUserProposals() {
+        const listEl = document.getElementById('proposal-list');
+        if (!listEl) return;
+
+        listEl.innerHTML = '';
+        
+        if (!currentUser) {
+          listEl.innerHTML = 'Connectez-vous pour voir vos propositions.';
+          return;
+        }
+
+        const userProposals = proposals.filter(p => p.authorId === currentUser.id);
+
+        if (userProposals.length === 0) {
+          listEl.innerHTML = 'Aucune proposition envoyée.';
+          return;
+        }
+
+        userProposals.forEach(p => {
+          const item = document.createElement('div');
+          item.className = 'item';
+          item.style.padding = '6px 0';
+          item.innerHTML = `
+            <div style="flex:1">
+              <strong class="small">${esc(p.ideaTitle)}</strong>
+              <div class="small meta">${esc(p.type)} - ${esc(p.dateDisplay)}</div>
+            </div>
+            <button class="btn ghost small view-proposal-btn" data-id="${p.id}">Voir</button>
+          `;
+          listEl.appendChild(item);
+        });
+
+        // Attach view listeners
+        listEl.querySelectorAll('.view-proposal-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            viewProposalDetails(btn.dataset.id);
+          });
+        });
+      }
+
+      function viewProposalDetails(proposalId) {
+        const p = proposals.find(pr => pr.id === proposalId);
+        if (!p) { showToast('Proposition non trouvée', 'error'); return; }
+
+        alert(`Proposition pour: ${p.ideaTitle}\nType: ${p.type}\nMessage:\n${p.message}\n\nContact: ${p.contactEmail}\nDate: ${p.dateDisplay}`);
+      }
+
+      /* ---------------------------
+         PDF download for idea (using jspdf)
+      ---------------------------- */
+      function downloadIdeaPDF(idea) {
+        try {
+          if (!window.jspdf || !window.jspdf.jsPDF) {
+            showToast('Erreur: jsPDF n\'est pas chargé.', 'error');
+            return;
+          }
+          const { jsPDF } = window.jspdf;
+          const doc = new jsPDF();
+          let y = 20;
+
+          // Title
+          doc.setFontSize(18);
+          doc.text(esc(idea.title), 10, y);
+          y += 10;
+          doc.setFontSize(10);
+          doc.text(`Auteur: ${esc(idea.author)} | Publié le: ${esc(idea.dateDisplay)}`, 10, y);
+          y += 5;
+          doc.text(`Catégorie: ${esc(idea.category)} | Label: ${esc(idea.labeltype)} | Statut: ${esc(idea.state)}`, 10, y);
+          y += 5;
+          doc.text(`Contact: ${esc(idea.contactEmail)}`, 10, y);
+          y += 15;
+
+          // Description
+          doc.setFontSize(12);
+          doc.text("Description:", 10, y);
+          y += 5;
+          doc.setFontSize(10);
+          const descLines = doc.splitTextToSize(esc(idea.desc), 180); // 180mm width
+          doc.text(descLines, 10, y);
+          y += descLines.length * 5 + 5;
+
+          // Image (if present)
+          if (idea.imageBase64) {
+            doc.text("Logo / Image:", 10, y);
+            y += 5;
+            // Calculate dimensions to fit 180mm width, max height 50mm
+            const img = new Image();
+            img.onload = () => {
+              const aspectRatio = img.width / img.height;
+              let imgWidth = 180;
+              let imgHeight = imgWidth / aspectRatio;
+              if (imgHeight > 50) { // Limit max height
+                imgHeight = 50;
+                imgWidth = imgHeight * aspectRatio;
+              }
+              if (y + imgHeight > 280) { doc.addPage(); y = 20; }
+              doc.addImage(idea.imageBase64, 'PNG', 10, y, imgWidth, imgHeight);
+              y += imgHeight + 10;
+
+              // Comments/Moderation History (After image is drawn)
+              doc.setFontSize(12);
+              doc.text("Historique de Modération:", 10, y);
+              y += 5;
+              doc.setFontSize(9);
+              const comments = idea.comments || [];
+              if (comments.length === 0) {
+                doc.text("Aucun historique.", 10, y);
+                y += 5;
+              } else {
+                comments.forEach(c => {
+                  const line = `[${esc(c.date)}] ${esc(c.by)}: ${esc(c.text)}`;
+                  const cLines = doc.splitTextToSize(line, 180);
+                  cLines.forEach(l => {
+                    if (y > 280) { doc.addPage(); y = 20; }
+                    doc.text(l, 10, y);
+                    y += 4;
+                  });
+                  y += 2; // small gap
+                });
+              }
+
+              // Save the PDF
+              doc.save(`InnovaCUM_Idée_${idea.id}.pdf`);
+              showToast('PDF généré !');
+            };
+            img.src = idea.imageBase64;
+            
+          } else {
+            // If no image, proceed directly to comments
+            // Comments/Moderation History
+            doc.setFontSize(12);
+            doc.text("Historique de Modération:", 10, y);
+            y += 5;
+            doc.setFontSize(9);
+            const comments = idea.comments || [];
+            if (comments.length === 0) {
+              doc.text("Aucun historique.", 10, y);
+              y += 5;
+            } else {
+              comments.forEach(c => {
+                const line = `[${esc(c.date)}] ${esc(c.by)}: ${esc(c.text)}`;
+                const cLines = doc.splitTextToSize(line, 180);
+                cLines.forEach(l => {
+                  if (y > 280) { doc.addPage(); y = 20; }
+                  doc.text(l, 10, y);
+                  y += 4;
+                });
+                y += 2; // small gap
+              });
+            }
+            
+            // Save the PDF
+            doc.save(`InnovaCUM_Idée_${idea.id}.pdf`);
+            showToast('PDF généré !');
+          }
+          
+        } catch (err) {
+          console.error("PDF Error:", err);
+          showToast('Erreur lors de la génération du PDF.', 'error');
+        }
+      }
+
+
+      /* ---------------------------
+         Admin tools: Export/Import, Reset
+      ---------------------------- */
+      document.getElementById('btn-export')?.addEventListener('click', () => {
+        if (!currentUser || currentUser.role !== 'admin') { showToast('Accès admin requis', 'error'); return; }
+        
+        const data = { users, ideas, proposals };
+        const json = JSON.stringify(data, null, 2);
+        const blob = new Blob([json], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `innovacum_export_${Date.now()}.json`;
+        a.click();
+        showToast('Export JSON généré');
+      });
+
+      document.getElementById('import-file')?.addEventListener('change', (e) => {
+        if (!currentUser || currentUser.role !== 'admin') { showToast('Accès admin requis', 'error'); return; }
+
+        const file = e.target.files[0];
+        if (!file) return;
+        const r = new FileReader();
+        r.onload = (ev) => {
+          try {
+            const data = JSON.parse(ev.target.result);
+            if (data.users || data.ideas || data.proposals) {
+              users = data.users || users;
+              ideas = data.ideas || ideas;
+              proposals = data.proposals || proposals;
+              saveAll();
+              renderIdeas();
+              renderAdminLists();
+              renderAuthUI();
+              showToast('Import OK');
+            } else {
+              showToast('Fichier JSON structure invalide', 'error');
+            }
+          } catch (err) {
+            showToast('Fichier JSON invalide', 'error');
+          }
+        };
+        r.readAsText(file);
+      });
+
+      document.getElementById('btn-reset')?.addEventListener('click', () => {
+        if (!currentUser || currentUser.role !== 'admin') { showToast('Accès admin requis', 'error'); return; }
+
+        if (!confirm('Êtes-vous sûr de vouloir RÉINITIALISER TOUTES les données (utilisateurs, idées, propositions) ? Cette action est irréversible.')) return;
+
+        // Clear local storage data
+        localStorage.removeItem(KEY_USERS);
+        localStorage.removeItem(KEY_IDEAS);
+        localStorage.removeItem(KEY_PROPOSALS);
+
+        // Reset in-memory arrays
+        users = [];
+        ideas = [];
+        proposals = [];
+        currentUser = null;
+        sessionStorage.removeItem(KEY_SESSION);
+
+        // re-add demos
+        users.push({ id: uid(), name: 'Admin Demo', email: 'admin@cu-maghnia.dz', password: 'admin', university: 'Innova', role: 'admin' });
+        users.push({ id: uid(), name: 'Fodil Demo', email: 'fodil@cu-maghnia.dz', password: 'demo', university: 'Université', role: 'student' });
+        
+        saveAll();
+        renderIdeas();
+        renderAdminLists();
+        renderUserProposals();
+        renderAuthUI();
+        showToast('Toutes les données ont été réinitialisées');
+      });
+
+      /* ---------------------------
+         Admin lists rendering
+      ---------------------------- */
+      function renderAdminLists() {
+        if (!currentUser || currentUser.role !== 'admin') return;
+
+        const adminIdeasBox = document.getElementById('admin-ideas');
+        const adminPropsBox = document.getElementById('admin-proposals');
+
+        // --- Ideas List ---
+        if (adminIdeasBox) {
+          adminIdeasBox.innerHTML = '';
+          if (ideas.length === 0) adminIdeasBox.innerHTML = '<div class="small meta">Aucune idée</div>';
+          
+          // Sort ideas by status (newest first within 'nouveau')
+          const ideasForAdmin = [...ideas].sort((a, b) => {
+              if (a.state === 'nouveau' && b.state !== 'nouveau') return -1;
+              if (a.state !== 'nouveau' && b.state === 'nouveau') return 1;
+              return new Date(b.dateISO) - new Date(a.dateISO);
+          });
+
+
+          ideasForAdmin.forEach(i => {
+            const item = document.createElement('div');
+            item.className = 'item';
+            item.innerHTML = `
+              <div>
+                <strong>${esc(i.title)}</strong>
+                <div class="small meta">${esc(i.author)} • ${esc(i.dateDisplay)} • Statut: <span style="font-weight:700">${esc(i.state)}</span></div>
+              </div>
+              <div style="display:flex;gap:6px">
+                <button class="btn ghost small" data-id="${i.id}" data-act="view">Voir</button>
+                <button class="btn danger small" data-id="${i.id}" data-act="del">Supprimer</button>
+              </div>
+            `;
+            adminIdeasBox.appendChild(item);
+          });
+
+          adminIdeasBox.querySelectorAll('button').forEach(b => b.addEventListener('click', (ev) => {
+            const id = b.getAttribute('data-id');
+            const act = b.getAttribute('data-act');
+            if (act === 'view') openIdeaModal(id);
+            if (act === 'del') {
+              if (confirm('Supprimer cette idée et toutes les propositions associées ?')) {
+                ideas = ideas.filter(x => x.id !== id);
+                proposals = proposals.filter(p => p.ideaId !== id);
+                saveAll();
+                renderIdeas();
+                renderAdminLists();
+                renderUserProposals();
+                showToast('Idée supprimée');
+              }
+            }
+          }));
+        }
+
+        // --- Proposals List ---
+        if (adminPropsBox) {
+          adminPropsBox.innerHTML = '';
+          if (proposals.length === 0) adminPropsBox.innerHTML = '<div class="small meta">Aucune proposition</div>';
+
+          const proposalsForAdmin = [...proposals].sort((a, b) => new Date(b.dateISO) - new Date(a.dateISO));
+          
+          proposalsForAdmin.forEach(p => {
+            const item = document.createElement('div');
+            item.className = 'item';
+            item.innerHTML = `
+              <div>
+                <strong>${esc(p.ideaTitle)}</strong>
+                <div class="small meta">${esc(p.fromUserName)} • ${esc(p.type)} • ${esc(p.dateDisplay)}</div>
+              </div>
+              <div style="display:flex;gap:6px">
+                <button class="btn ghost small" data-id="${p.id}" data-act="view">Voir</button>
+                <button class="btn danger small" data-id="${p.id}" data-act="del">Supprimer</button>
+              </div>
+            `;
+            adminPropsBox.appendChild(item);
+          });
+
+          adminPropsBox.querySelectorAll('button').forEach(b => b.addEventListener('click', (ev) => {
+            const id = b.getAttribute('data-id');
+            const act = b.getAttribute('data-act');
+            if (act === 'view') viewProposalDetails(id); // Re-use view function
+            if (act === 'del') {
+              if (confirm('Supprimer cette proposition ?')) {
+                proposals = proposals.filter(x => x.id !== id);
+                saveAll();
+                renderAdminLists();
+                renderUserProposals();
+                showToast('Proposition supprimée');
+              }
+            }
+          }));
+        }
+      }
+
+      /* ---------------------------
+         Readme Modal (Help / Instructions)
+      ---------------------------- */
+      document.getElementById('cta-proposals')?.addEventListener('click', () => {
+        document.getElementById('proposals-panel')?.scrollIntoView({ behavior: 'smooth' });
+      });
+
+      document.getElementById('cta-deposit')?.addEventListener('click', () => {
+        document.getElementById('deposit-panel')?.scrollIntoView({ behavior: 'smooth' });
+      });
+      
+      document.getElementById('cta-gallery')?.addEventListener('click', () => {
+        document.getElementById('gallery-panel')?.scrollIntoView({ behavior: 'smooth' });
+      });
+
+      const readmeCloseBtn = document.getElementById('readme-close-2');
+      readmeCloseBtn?.addEventListener('click', () => {
+        document.getElementById('readme-modal-2')?.classList.add('hidden');
+      });
+
+      // Small README/Help button that populates content
+      document.getElementById('readme-btn')?.addEventListener('click', () => {
+        const c = document.getElementById('readme-content-2');
+        if (c.innerHTML.trim() === '') {
+          c.innerHTML = `<p>Cette application est une démo complète d'une plateforme d'idées étudiantes utilisant uniquement le LocalStorage et le SessionStorage du navigateur.</p>
+          <h4 style="margin-top:12px">Fonctionnalités clés :</h4>
+          <ul style="padding-left:20px; color:var(--muted)">
+            <li>Gestion complète des utilisateurs (Inscription, Connexion) et de session (currentUser).</li>
+            <li>Création, affichage (Galerie), filtrage et tri des idées.</li>
+            <li>Système de 'Like' par utilisateur.</li>
+            <li>Fonctionnalités de modération pour l'administrateur.</li>
+            <li>Proposition de partenariat/financement via fichier .eml généré.</li>
+            <li>Export/Import JSON des données (admin).</li>
+            <li>Génération de PDF des fiches idées.</li>
+            <li>Multilingue basique (FR/EN/AR).</li>
+          </ul>
+
+          <h4 style="margin-top:12px">Instructions (Rapide) :</h4>
+          <ol style="padding-left:20px; color:var(--muted)">
+            <li>Créer un compte (ou utiliser demo admin/student)</li>
+            <li>Se connecter</li>
+            <li>Déposer une idée (PNG conseillé)</li>
+            <li>Cliquer sur une idée pour voir les détails; proposer un partenariat depuis la fiche</li>
+            <li>Admin: modérer, exporter/importer JSON</li>
+          </ol>`;
+        }
+        document.getElementById('readme-modal-2')?.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      });
+
+      /* ---------------------------
+         Simple helper to keep UI updated when user logs in/out
+      ---------------------------- */
+      // When a successful login/registration occurs, the code already sets currentUser and calls saveSession()
+      // So let's listen to storage changes to react in other tabs
+      window.addEventListener('storage', (e) => {
+        if (e.key === KEY_USERS || e.key === KEY_IDEAS || e.key === KEY_PROPOSALS) {
+          // Re-read data from storage
+          users = JSON.parse(localStorage.getItem(KEY_USERS) || '[]');
+          ideas = JSON.parse(localStorage.getItem(KEY_IDEAS) || '[]');
+          proposals = JSON.parse(localStorage.getItem(KEY_PROPOSALS) || '[]');
+          
+          // Update UI components
+          renderStats();
+          renderIdeas();
+          renderAdminLists();
+          renderUserProposals();
+          
+          // Note: renderAuthUI is not called here because session is in sessionStorage,
+          // which is not shared between tabs. Login/Logout actions already handle UI update.
+        }
+      });
+
+    });
+  </script>
+
+</body>
+</html>
